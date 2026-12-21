@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>完美诱受养成系统_角色互动学习平台_新手成长路线</title>
+<meta name="description" content="完美诱受养成系统是面向二次元角色爱好者的互动学习平台，提供角色设计、剧情创作、声音与表情训练等系统化内容与社区交流。">
+<meta name="keywords" content="完美诱受养成系统,角色互动,角色设计,剧情创作,二次元社区">
+<meta name="theme-color" content="#6d3bd4">
+<link rel="canonical" href="https://www.example.com/">
+<meta property="og:title" content="完美诱受养成系统_角色互动学习平台_新手成长路线">
+<meta property="og:description" content="从零开始的角色互动养成体系，覆盖角色设计、剧情创作、声音表情与社区协作。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#6d3bd4;
+  --brand-dark:#4b1fa6;
+  --brand-soft:#efe9ff;
+  --accent:#e85d8a;
+  --accent-soft:#fde9f0;
+  --ink:#1d1830;
+  --ink-2:#4a435e;
+  --muted:#7a7391;
+  --line:#e4dff2;
+  --bg:#faf8ff;
+  --card:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(77,45,160,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,248,255,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.08rem;letter-spacing:.5px;color:var(--brand-dark)}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;font-size:.95rem;font-weight:900;
+  box-shadow:0 6px 16px rgba(109,59,212,.32);
+}
+.nav{display:flex;align-items:center;gap:.2rem}
+.nav a{
+  padding:.45rem .78rem;border-radius:10px;color:var(--ink-2);font-size:.94rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav a[aria-current="true"]{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:12px;
+  width:44px;height:42px;align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:18px;height:2px;background:var(--ink);margin:3px 0;border-radius:2px;transition:.25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 520px at 12% -10%,#e9dcff 0%,transparent 60%),
+    radial-gradient(900px 480px at 95% 10%,#ffe1ec 0%,transparent 62%),
+    linear-gradient(180deg,#f8f4ff 0%,#faf8ff 100%);
+  padding:3.4rem 0 3rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:#fff;border:1px solid var(--line);color:var(--brand-dark);
+  padding:.28rem .8rem;border-radius:999px;font-size:.82rem;font-weight:700;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+h1{
+  font-size:clamp(1.85rem,3.6vw,2.85rem);line-height:1.24;margin:.9rem 0 .7rem;letter-spacing:.5px;
+}
+h1 em{font-style:normal;color:var(--brand);position:relative}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.34em;background:var(--accent-soft);z-index:-1;border-radius:4px}
+.hero p.lead{color:var(--ink-2);font-size:1.02rem;margin:0 0 1.4rem;max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.3rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.4rem;border-radius:12px;
+  font-weight:700;font-size:.95rem;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;box-shadow:0 10px 24px rgba(109,59,212,.28)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 14px 30px rgba(109,59,212,.36)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--brand-dark)}
+.btn-ghost:hover{background:var(--brand-soft);text-decoration:none;transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;padding-top:1.1rem;border-top:1px dashed var(--line)}
+.hero-stats div strong{display:block;font-size:1.35rem;color:var(--brand-dark);line-height:1.3}
+.hero-stats div span{font-size:.84rem;color:var(--muted)}
+.hero-art{
+  border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff;
+  background:linear-gradient(135deg,#efe9ff,#fde9f0);
+}
+.hero-art img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* Section base */
+section{padding:3.2rem 0}
+.section-head{max-width:760px;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.4rem,2.5vw,1.95rem);margin:0 0 .6rem;letter-spacing:.4px}
+.section-head p{color:var(--ink-2);margin:0}
+.tag-kicker{color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:2px;display:block;margin-bottom:.3rem}
+h3{font-size:1.15rem;margin:0 0 .5rem}
+p{margin:0 0 1rem}
+.muted{color:var(--muted)}
+
+/* Cards grid */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;box-shadow:0 2px 10px rgba(77,45,160,.05);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(77,45,160,.13);border-color:#d5c8f7}
+.card-icon{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.1rem;font-weight:800;
+  background:var(--brand-soft);color:var(--brand-dark);margin-bottom:.8rem;
+}
+.card:nth-child(even) .card-icon{background:var(--accent-soft);color:#c23a68}
+.card p{font-size:.93rem;color:var(--ink-2);margin:0}
+.card ul{margin:.7rem 0 0;padding-left:1.1rem;font-size:.9rem;color:var(--ink-2)}
+.card li{margin-bottom:.28rem}
+
+/* Path timeline */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.2rem 1.2rem;transition:transform .25s,border-color .25s;
+}
+.step:hover{transform:translateY(-4px);border-color:var(--brand)}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  position:absolute;top:-14px;left:1.1rem;background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;font-weight:900;font-size:.82rem;padding:.2rem .6rem;border-radius:8px;
+}
+.step h3{font-size:1rem;margin-top:.3rem}
+.step p{font-size:.89rem;color:var(--ink-2);margin:0}
+
+/* Featured / filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem;align-items:center}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);
+  padding:.4rem 1rem;border-radius:999px;font-size:.88rem;font-weight:600;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(109,59,212,.24)}
+.search-box{position:relative;margin-left:auto;min-width:220px}
+.search-box input{
+  width:100%;padding:.5rem .9rem .5rem 2.2rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.9rem;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft)}
+.search-box::before{content:"⌕";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1rem}
+.course{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.course:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.course img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.course-body{padding:1.1rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.course-tag{
+  align-self:flex-start;font-size:.75rem;font-weight:800;padding:.18rem .6rem;border-radius:8px;
+  background:var(--brand-soft);color:var(--brand-dark);margin-bottom:.55rem;
+}
+.course-body p{font-size:.9rem;color:var(--ink-2);flex:1}
+.course-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.6rem}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35rem;background:var(--brand-soft);border:none;
+  color:var(--brand-dark);font-weight:700;font-size:.85rem;padding:.35rem .8rem;border-radius:999px;transition:.2s;
+}
+.like-btn:hover{background:#e3d9ff}
+.like-btn.liked{background:var(--accent);color:#fff}
+.link-btn{background:none;border:none;color:var(--brand-dark);font-weight:700;font-size:.85rem;padding:.3rem 0}
+.link-btn:hover{text-decoration:underline}
+.empty-tip{display:none;padding:1.4rem;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.split img{border-radius:22px;box-shadow:var(--shadow);border:6px solid #fff}
+.check-list{list-style:none;padding:0;margin:1rem 0 0}
+.check-list li{display:flex;gap:.65rem;margin-bottom:.7rem;font-size:.93rem;color:var(--ink-2)}
+.check-list li::before{
+  content:"✓";flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:var(--brand);color:#fff;font-size:.72rem;font-weight:900;margin-top:.2rem;
+}
+
+/* FAQ */
+.faq{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+.faq + .faq{margin-top:.8rem}
+.faq-q{
+  width:100%;background:none;border:none;text-align:left;padding:1rem 1.2rem;
+  font-weight:700;font-size:.98rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;color:var(--ink);
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .arrow{transition:transform .25s;color:var(--brand);font-size:1.1rem;flex:0 0 auto}
+.faq-q[aria-expanded="true"] .arrow{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.93rem}
+.faq-a.open{display:block}
+
+/* Community */
+.community{background:linear-gradient(135deg,#f4efff,#fdeef4);border-radius:26px;padding:2.2rem}
+.avatar-row{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.avatar-row span{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;
+  font-size:.9rem;box-shadow:0 4px 12px rgba(109,59,212,.2);
+}
+.quote{background:#fff;border-left:4px solid var(--accent);border-radius:14px;padding:1rem 1.2rem;font-size:.93rem;color:var(--ink-2)}
+
+/* Footer */
+.site-footer{background:#1a1530;color:#cfc7e6;padding:2.6rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 .7rem;letter-spacing:.5px}
+.site-footer a{color:#cfc7e6;font-size:.9rem;display:block;padding:.18rem 0}
+.site-footer a:hover{color:#fff}
+.site-footer p{font-size:.9rem;color:#a79ec2}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.85rem;color:#8f86a8}
+
+/* Toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);
+  background:#1a1530;color:#fff;padding:.7rem 1.3rem;border-radius:12px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:100;box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;border:none;
+  display:grid;place-items:center;font-size:1.1rem;box-shadow:0 10px 24px rgba(109,59,212,.36);
+  opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 1rem 1rem;gap:.15rem;
+    display:none;box-shadow:0 14px 28px rgba(77,45,160,.12);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.65rem .8rem}
+  section{padding:2.3rem 0}
+  .hero{padding:2.2rem 0 2rem}
+  .grid-3,.grid-2,.split{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .community{padding:1.5rem}
+  .search-box{margin-left:0;width:100%}
+  .hero-stats{gap:1.1rem}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="完美诱受养成系统 首页">
+      <span class="logo-mark" aria-hidden="true">诱</span>
+      <span>完美诱受养成系统</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#intro">系统概览</a>
+      <a href="#modules">养成模块</a>
+      <a href="#route">成长路线</a>
+      <a href="#courses">精选专题</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加入我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i> 角色互动 · 创作陪跑 · 社区共创</span>
+        <h1 id="heroTitle"><em>完美诱受养成系统</em>：把角色魅力拆成可练习的步骤</h1>
+        <p class="lead">完美诱受养成系统是一套围绕二次元角色塑造展开的互动学习方案。它把角色气质、语气、眼神、动作与剧情张力拆解为可以单独练习的小单元，再用完整情景把它们重新拼合。无论你是初次尝试角色设定写作者，还是希望打磨既有角色的创作者，都能在这里找到循序渐进的成长路线。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#route">查看成长路线</a>
+          <a class="btn btn-ghost" href="#modules">了解四大模块</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>4 大模块</strong><span>角色气质 / 语气 / 情景 / 反馈</span></div>
+          <div><strong>36 个练习单元</strong><span>可拆分、可回看、可复用</span></div>
+          <div><strong>12 周成长周期</strong><span>每周一次阶段复盘</span></div>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=70" alt="完美诱受养成系统中角色气质塑造的插画式场景示意" loading="eager" width="1200" height="900">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-kicker">SYSTEM OVERVIEW</span>
+        <h2 id="introTitle">为什么需要一套系统，而不是零散技巧</h2>
+        <p>很多创作者在塑造角色时，会把注意力集中在“角色说了什么”上，却忽略了“角色为什么这样说”。完美诱受养成系统强调从内在动机出发，再反向推导语言、表情与肢体，让角色的每一句台词都带有可追溯的来源。这样塑造出的角色不会随着剧情推进而前后不一，反而会随场景变化呈现出层次。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">01</div>
+          <h3>动机先于台词</h3>
+          <p>先为角色建立清晰的欲望、恐惧与底线，再让台词从这三者中自然生长。完美诱受养成系统把动机拆成“想要什么、怕失去什么、绝不做什么”三问，任何情景都能快速定位角色反应。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">02</div>
+          <h3>张力来自克制</h3>
+          <p>角色的吸引力往往不是直给的，而是一次靠近之后的退半步。系统训练用“距离—视线—语气”三变量来控制节奏，让互动保持可呼吸的紧绷感，而不是一味堆叠情绪词。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">03</div>
+          <h3>反馈驱动迭代</h3>
+          <p>每次练习都会生成一份简短复盘：哪一句让角色“失真”，哪一处让关系推进。创作者据此调整，形成循环，而不是写完就结束。这也是完美诱受养成系统强调社区互评的原因。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modules -->
+  <section id="modules" aria-labelledby="modulesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-kicker">FOUR MODULES</span>
+        <h2 id="modulesTitle">四大养成模块，覆盖角色从设定到登场</h2>
+        <p>完美诱受养成系统把创作过程切成四个互相咬合的模块。你可以按顺序推进，也可以针对薄弱环节单独加练。每个模块都配套示例、拆解与可提交的练习卡。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">气</div>
+          <h3>角色气质建模</h3>
+          <p>用关键词矩阵为角色定型：柔软与倔强、顺从与底线、外露与内敛。系统提供六组对照维度，帮助创作者把模糊的“感觉”变成可复述的描述。</p>
+          <ul>
+            <li>建立三行角色速写卡</li>
+            <li>确定角色的禁区与软肋</li>
+            <li>为角色挑选三个标志性小动作</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">语</div>
+          <h3>语气与节奏训练</h3>
+          <p>同一句台词，停顿位置不同，角色性格就会偏移。模块通过断句练习与替换词练习，让语气形成可识别的个人指纹，避免所有角色说话一个腔调。</p>
+          <ul>
+            <li>句尾收敛与上扬的区分</li>
+            <li>口语省略与完整句的场合选择</li>
+            <li>称呼变化映射关系变化</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">景</div>
+          <h3>情景搭建与张力控制</h3>
+          <p>情景不是背景板，而是压力的来源。系统提供“时间压力、空间限制、旁观者”三类变量组合，让同一个角色在不同压力下展现不同侧面，同时保持核心一致。</p>
+          <ul>
+            <li>三分钟小场景结构</li>
+            <li>视线与距离的调度</li>
+            <li>反转点的位置选择</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">评</div>
+          <h3>互评与迭代反馈</h3>
+          <p>提交练习后，社区成员会围绕“角色是否可信”“关系是否推进”“节奏是否拖沓”给出结构化反馈。创作者整理反馈，再决定保留或修改，形成可追踪的成长记录。</p>
+          <ul>
+            <li>三段式反馈模板</li>
+            <li>修改前后对照存档</li>
+            <li>阶段复盘清单</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Route -->
+  <section id="route" aria-labelledby="routeTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-kicker">GROWTH ROUTE</span>
+        <h2 id="routeTitle">十二周成长路线，每一步都有明确产出</h2>
+        <p>完美诱受养成系统建议以十二周为一个完整周期。每周投入三到四小时，完成一次练习与一次复盘。以下是四个阶段的重点与产出，便于你安排自己的节奏。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>起步（第 1–3 周）</h3>
+          <p>完成角色速写卡，确定欲望、恐惧与底线。产出：一张可随时查阅的角色设定卡，以及一段 200 字的自我介绍独白。</p>
+        </article>
+        <article class="step">
+          <h3>语气成形（第 4–6 周）</h3>
+          <p>用替换词与断句练习固定角色的语言指纹。产出：同一情境下的三种语气版本，并说明差异带来的性格偏移。</p>
+        </article>
+        <article class="step">
+          <h3>情景实操（第 7–9 周）</h3>
+          <p>在三类压力变量下写出短场景，训练张力与节奏。产出：三篇 800 字以内的短情景，含一处反转点。</p>
+        </article>
+        <article class="step">
+          <h3>互评迭代（第 10–12 周）</h3>
+          <p>参与社区互评，整理反馈并完成一次大幅修改。产出：修改前后对照稿与一份复盘笔记。</p>
+        </article>
+      </div>
+      <div class="split" style="margin-top:2.4rem">
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=70" alt="完美诱受养成系统社区成员围坐讨论角色设定与剧情节奏" loading="lazy" width="1000" height="667">
+        </figure>
+        <div>
+          <h3>路线之外，更重要的是复盘的频率</h3>
+          <p>许多创作者卡住，并不是能力不足，而是缺少回头看的机会。完美诱受养成系统把复盘做成固定环节：每次修改前先写下“这次只解决一个问题”，修改后再记录“问题是否真的被解决”。这种小步迭代比一次推翻重写更稳定，也更容易积累可复用的经验。</p>
+          <ul class="check-list">
+            <li>每次只修改一个维度，避免同时变动导致判断失效</li>
+            <li>保留旧版本，修改后对比阅读，观察角色是否更稳定</li>
+            <li>把有效的小技巧写进个人词库，形成自己的工具箱</li>
+            <li>定期回看三个月前的练习，确认进步不是错觉</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses / filter -->
+  <section id="courses" aria-labelledby="coursesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-kicker">FEATURED TOPICS</span>
+        <h2 id="coursesTitle">精选专题：从标签筛选到关键词检索</h2>
+        <p>以下专题由完美诱受养成系统整理，覆盖常见创作难点。你可以用标签快速筛选，也可以直接输入关键词检索标题与简介。点击“点赞”会即时更新计数，方便你标记想反复回看的专题。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="专题筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="气质">角色气质</button>
+        <button class="chip" data-filter="语气">语气节奏</button>
+        <button class="chip" data-filter="情景">情景张力</button>
+        <button class="chip" data-filter="社区">社区互评</button>
+        <div class="search-box">
+          <label class="sr-only" for="searchInput" style="position:absolute;left:-9999px">搜索专题</label>
+          <input id="searchInput" type="search" placeholder="搜索专题关键词…" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="courseGrid">
+        <article class="course" data-cat="气质">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="角色气质建模专题中关于情绪层次与设定卡的教学场景" loading="lazy" width="800" height="500">
+          <div class="course-body">
+            <span class="course-tag">角色气质</span>
+            <h3>三行速写卡：让角色第一秒就被记住</h3>
+            <p>用三行字完成角色速写：一行身份、一行矛盾、一行习惯动作。本专题讲解如何避免形容词堆叠，并把速写卡放进剧情检验。</p>
+            <div class="course-foot">
+              <button class="like-btn" data-count="128" aria-pressed="false">♡ 128</button>
+              <button class="link-btn" data-copy="https://www.example.com/#courses">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="course" data-cat="语气">
+          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=70" alt="语气节奏训练专题中关于声音与断句讲解的录音场景" loading="lazy" width="800" height="500">
+          <div class="course-body">
+            <span class="course-tag">语气节奏</span>
+            <h3>断句练习：句尾一个停顿改变角色性格</h3>
+            <p>同一句台词，断在“可是”之前与之后，传递的态度截然不同。专题提供十组对照例句，帮助你找到角色的语言指纹。</p>
+            <div class="course-foot">
+              <button class="like-btn" data-count="96" aria-pressed="false">♡ 96</button>
+              <button class="link-btn" data-copy="https://www.example.com/#courses">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="course" data-cat="情景">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=70" alt="情景张力专题中创作者在笔记本上推演剧情节奏的画面" loading="lazy" width="800" height="500">
+          <div class="course-body">
+            <span class="course-tag">情景张力</span>
+            <h3>三类压力变量：时间、空间与旁观者</h3>
+            <p>角色在无压力场景里往往显得扁平。本专题用三类变量组合，教你在 800 字内完成一次关系推进，并保留余味。</p>
+            <div class="course-foot">
+              <button class="like-btn" data-count="154" aria-pressed="false">♡ 154</button>
+              <button class="link-btn" data-copy="https://www.example.com/#courses">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="course" data-cat="社区">
+          <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=70" alt="社区互评专题中成员交流修改意见的讨论场景" loading="lazy" width="800" height="500">
+          <div class="course-body">
+            <span class="course-tag">社区互评</span>
+            <h3>三段式反馈：如何让建议真正可执行</h3>
+            <p>把反馈拆成“我看到的”“我感受到的”“我建议尝试的”三段，减少评判，增加可操作性。专题附有反馈话术示例。</p>
+            <div class="course-foot">
+              <button class="like-btn" data-count="73" aria-pressed="false">♡ 73</button>
+              <button class="link-btn" data-copy="https://www.example.com/#courses">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="course" data-cat="气质">
+          <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=70" alt="角色气质专题中关于底线与软肋设定表的桌面工作场景" loading="lazy" width="800" height="500">
+          <div class="course-body">
+            <span class="course-tag">角色气质</span>
+            <h3>底线与软肋：角色可信度的两个支点</h3>
+            <p>知道角色绝不会做什么，比知道角色想做什么更重要。专题从底线出发，示范如何在冲突中保持人物一致性。</p>
+            <div class="course-foot">
+              <button class="like-btn" data-count="112" aria-pressed="false">♡ 112</button>
+              <button class="link-btn" data-copy="https://www.example.com/#courses">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="course" data-cat="情景">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=70" alt="情景反转点设计专题中角色对视瞬间的情绪张力画面" loading="lazy" width="800" height="500">
+          <div class="course-body">
+            <span class="course-tag">情景张力</span>
+            <h3>反转点放在哪：三个时间位的取舍</h3>
+            <p>开场反转、中段反转与结尾反转各有代价。专题用同一素材分别演示三种写法，帮你判断哪个位置更贴合角色关系。</p>
+            <div class="course-foot">
+              <button class="like-btn" data-count="88" aria-pressed="false">♡ 88</button>
+              <button class="link-btn" data-copy="https://www.example.com/#courses">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的专题，试试换一个关键词或切换标签。</p>
+    </div>
+  </section>
+
+  <!-- Community -->
+  <section id="community" aria-labelledby="communityTitle">
+    <div class="wrap">
+      <div class="community">
+        <div class="section-head" style="margin-bottom:1rem">
+          <span class="tag-kicker">COMMUNITY</span>
+          <h2 id="communityTitle">社区共创：反馈不是打分，而是同行</h2>
+          <p>完美诱受养成系统的社区采用小班互评机制，每组不超过六人，保证每份练习都能被认真阅读。成员之间分享的不只是完成稿，也分享修改过程中的犹豫与取舍。</p>
+        </div>
+        <div class="avatar-row" aria-hidden="true">
+          <span style="background:#6d3bd4">岚</span>
+          <span style="background:#e85d8a">枢</span>
+          <span style="background:#4b1fa6">棠</span>
+          <span style="background:#b4569b">野</span>
+          <span style="background:#7a5cf0">澄</span>
+          <span style="background:#c23a68">栖</span>
+        </div>
+        <blockquote class="quote">“以前我写角色，总是急着让对方把情绪说出来。加入完美诱受养成系统之后，我学会了先让角色停半拍，再决定要不要开口。半拍的沉默，比一整段告白更有力。”——社区成员 岚</blockquote>
+        <ul class="check-list" style="margin-top:1.2rem">
+          <li>小班互评：每组不超过六人，轮值主持，保证每份稿件都被读到</li>
+          <li>匿名提交：减少先入为主，让反馈更聚焦文本本身</li>
+          <li>复盘归档：每轮结束整理公共词库，供新成员检索</li>
+          <li>月度主题：围绕一个情景变量集体练习，形成横向对照</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-kicker">FAQ</span>
+        <h2 id="faqTitle">常见问题</h2>
+        <p>关于完美诱受养成系统的参与方式、时间投入与内容边界，这里集中回答最常见的疑问。</p>
+      </div>
+
+      <div class="faq">
+        <button class="faq-q" aria-expanded="false">完全没有写角色的经验，可以加入吗？<span class="arrow" aria-hidden="true">+</span></button>
+        <div class="faq-a">可以。系统从角色速写卡开始，第一周只要求写三行字，不涉及完整剧情。许多成员都是第一次尝试角色设定，先完成再优化即可。</div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" aria-expanded="false">每周需要投入多少时间？<span class="arrow" aria-hidden="true">+</span></button>
+        <div class="faq-a">建议每周三到四小时，其中一小时用于阅读专题，两小时用于练习，剩下一小时用于互相阅读与反馈。时间紧张时可以只保留练习与复盘两项。</div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" aria-expanded="false">练习内容可以公开发表吗？<span class="arrow" aria-hidden="true">+</span></button>
+        <div class="faq-a">可以。练习作品的知识归属始终属于创作者本人，社区只保留匿名互评期间的展示权限，结束后由创作者自行决定是否公开。</div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" aria-expanded="false">系统适合哪些创作类型？<span class="arrow" aria-hidden="true">+</span></button>
+        <div class="faq-a">主要面向文字类角色创作，包括短篇、连载、对话体与广播剧脚本。核心方法是通用的，也可以迁移到视觉设定与配音练习中。</div>
+      </div>
+      <div class="faq">
+        <button class="faq-q" aria-expanded="false">中途跟不上进度怎么办？<span class="arrow" aria-hidden="true">+</span></button>
+        <div class="faq-a">所有专题都保留回看权限，可以按自己的节奏补课。社区每四周开放一次补练窗口，新成员与中途加入者可以合并小组继续推进。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="tag-kicker">JOIN</span>
+          <h2 id="joinTitle" style="font-size:clamp(1.4rem,2.5vw,1.95rem);margin:.2rem 0 .7rem">开始你的第一张角色速写卡</h2>
+          <p>完美诱受养成系统不要求你先读完所有内容。你可以从今天开始，拿起纸笔写下三行字：这个角色是谁，他在什么矛盾里，他紧张时会做什么。写完，再回到这里寻找下一步的练习。</p>
+          <p>把这三行字当作一颗种子。十二周之后，你会拥有一套属于自己的角色工具箱：可复用的语言指纹、可调度的情景变量、可追踪的修改记录，以及一群愿意认真读你文字的同行。</p>
+          <div class="hero-actions" style="margin-bottom:.3rem">
+            <a class="btn btn-primary" href="#courses">浏览精选专题</a>
+            <button class="btn btn-ghost" id="shareBtn" type="button">分享本页</button>
+          </div>
+          <p class="muted" style="font-size:.86rem">分享后可直接复制页面地址发送给同行者。</p>
+        </div>
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1000&q=70" alt="新手在完美诱受养成系统引导下书写角色速写卡的桌面场景" loading="lazy" width="1000" height="667">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>完美诱受养成系统</h4>
+        <p>一套面向角色创作者的互动学习方案，用模块化练习与社区互评，帮助角色从设定卡片走向有呼吸感的剧情现场。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <a href="#intro">系统概览</a>
+        <a href="#modules">养成模块</a>
+        <a href="#route">成长路线</a>
+        <a href="#courses">精选专题</a>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <a href="#join">开始练习</a>
+        <a href="#community">社区共创</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div>
+        <h4>联系方式</h4>
+        <a href="mailto:hello@example.com">hello@example.com</a>
+        <p style="margin-top:.6rem">工作日 10:00–18:00<br>反馈一般在两个工作日内回复</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 完美诱受养成系统 · 角色互动学习平台</span>
+      <span>内容仅供创作练习与交流参考</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"完美诱受养成系统",
+  "alternateName":"完美诱受养成系统角色互动学习平台",
+  "url":"https://www.example.com/",
+  "description":"完美诱受养成系统是面向二次元角色爱好者的互动学习平台，提供角色设计、剧情创作、声音与表情训练等系统化内容与社区交流。",
+  "inLanguage":"zh-CN"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"完美诱受养成系统",
+  "url":"https://www.example.com/",
+  "email":"hello@example.com",
+  "description":"专注角色塑造与情景写作的互动学习品牌。"
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 1. 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && mainNav.classList.contains('open')){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航当前项高亮 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function updateActive(){
+    var pos = window.scrollY + 140;
+    var idx = -1;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a, i){
+      if(i === idx) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+
+  /* 2. 标签筛选 + 搜索过滤 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('searchInput');
+  var courses = Array.prototype.slice.call(document.querySelectorAll('#courseGrid .course'));
+  var emptyTip = document.getElementById('emptyTip');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    courses.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = card.textContent.toLowerCase();
+      var okCat = (activeFilter === 'all') || (cat === activeFilter);
+      var okKw = !kw || text.indexOf(kw) !== -1;
+      var show = okCat && okKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 3. 点赞数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      if(pressed){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('liked');
+        btn.textContent = '♡ ' + base;
+      } else {
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('liked');
+        btn.textContent = '♥ ' + (base + 1);
+        showToast('已标记为想反复回看的专题');
+      }
+    });
+  });
+
+  /* 4. 复制链接 */
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = btn.getAttribute('data-copy');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制到剪贴板');
+        }, function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+      }
+    });
+  });
+
+  /* 5. FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var answer = q.nextElementSibling;
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      answer.classList.toggle('open', !expanded);
+    });
+  });
+
+  /* 6. 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      if(navigator.share){
+        navigator.share({title:'完美诱受养成系统', text:'把角色魅力拆成可练习的步骤', url:url})
+          .catch(function(){ showToast('已取消分享'); });
+      } else if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('分享链接已复制，可发送给同行者');
+        });
+      } else {
+        showToast('请复制地址栏链接进行分享');
+      }
+    });
+  }
+
+  /* 7. 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+
+})();
+</script>
+</body>
+</html>
